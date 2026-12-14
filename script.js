@@ -506,7 +506,7 @@ const CONSONANTS = ["b", "d", "f", "g", "j", "k", "l", "m", "n", "p", "q", "r", 
 const ALL_LETTERS = [...VOWELS, ...CONSONANTS];
 
 const STARTERS = new Set([...VOWELS, ..."b d f g j k l m n p q r s t w".split(" ")]);
-const ENDERS = new Set([...VOWELS, ..."f g j k l m n q s w z".split(" ")]);
+const ENDERS = new Set("f g j k l m n q s w z".split(" "));
 
 // Allowed followers copied from the current Ārt phonotactic chart.
 const FOLLOWERS = {
@@ -537,17 +537,17 @@ const statusLine = $("status");
 const copyAllBtn = $("copyAllBtn");
 let generatedPairs = [];
 
-nounInput.value = DEFAULT_NOUNS.join("\\n");
+nounInput.value = DEFAULT_NOUNS.join("\n");
 updateCount();
 
 function updateCount() {
-  const count = nounInput.value.split(/\\r?\\n/).map(x => x.trim()).filter(Boolean).length;
+  const count = nounInput.value.split(/\r?\n/).map(x => x.trim()).filter(Boolean).length;
   $("wordCount").textContent = `${count} woord${count === 1 ? "" : "en"}`;
 }
 
 nounInput.addEventListener("input", updateCount);
 $("resetBtn").addEventListener("click", () => {
-  nounInput.value = DEFAULT_NOUNS.join("\\n");
+  nounInput.value = DEFAULT_NOUNS.join("\n");
   updateCount();
   setStatus("De standaardlijst is hersteld.", "success");
 });
@@ -616,7 +616,7 @@ function generate() {
     return;
   }
 
-  const nouns = [...new Set(nounInput.value.split(/\\r?\\n/).map(x => x.trim()).filter(Boolean))];
+  const nouns = [...new Set(nounInput.value.split(/\r?\n/).map(x => x.trim()).filter(Boolean))];
   if (!nouns.length) {
     setStatus("Voeg eerst minstens één Nederlands woord toe.", "error");
     return;
@@ -632,7 +632,7 @@ function generate() {
     const artWord = buildWord(targetLength, used);
     if (!artWord) { failed++; continue; }
     used.add(artWord);
-    output.push({ noun, artWord });
+    output.push({ noun, artWord, plural: artWord + "òn" });
   }
 
   generatedPairs = output;
@@ -659,6 +659,9 @@ function renderResults(items) {
     const art = document.createElement("span");
     art.className = "art-word";
     art.textContent = item.artWord;
+    const plural = document.createElement("span");
+    plural.className = "plural-word";
+    plural.textContent = item.plural;
     const dutch = document.createElement("span");
     dutch.className = "dutch";
     dutch.textContent = item.noun;
@@ -666,7 +669,7 @@ function renderResults(items) {
     copy.className = "copy-one";
     copy.type = "button";
     copy.textContent = "Kopieer";
-    copy.addEventListener("click", () => copyText(`${item.noun}\\t${item.artWord}`, copy));
+    copy.addEventListener("click", () => copyText(`${item.noun}\t${item.artWord}`, copy));
     row.append(art, dutch, copy);
     results.append(row);
   }
@@ -685,6 +688,6 @@ async function copyText(text, button) {
 
 $("generateBtn").addEventListener("click", generate);
 copyAllBtn.addEventListener("click", () => {
-  const text = generatedPairs.map(item => `${item.noun}\\t${item.artWord}`).join("\\n");
+  const text = generatedPairs.map(item => `${item.noun}\t${item.artWord}`).join("\n");
   copyText(text, copyAllBtn);
 });

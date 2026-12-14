@@ -66,3 +66,8 @@ footer { color: #766d85; text-align: center; font-size: .75rem; padding: 16px 0 
   .result-row .copy-one { grid-column: 2; grid-row: 1 / span 2; }
   .section-heading { align-items: flex-start; }
 }
+
+.plural-word { color: var(--good); font-size: .95rem; font-weight: 750; overflow-wrap: anywhere; }
+@media (min-width: 561px) {
+  .result-row { grid-template-columns: 1fr 1fr 1fr auto; }
+}

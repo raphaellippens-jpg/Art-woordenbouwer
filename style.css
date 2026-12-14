@@ -1,0 +1,68 @@
+:root {
+  color-scheme: dark;
+  --bg: #100d18;
+  --panel: #1b1726;
+  --panel-2: #241e32;
+  --text: #f5f0ff;
+  --muted: #aaa1ba;
+  --accent: #bd79ff;
+  --accent-2: #7d4bd0;
+  --border: #393047;
+  --good: #8ee0b1;
+  --danger: #ff9aab;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 50% -20%, #39234d 0, var(--bg) 55%);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.shell { width: min(900px, calc(100% - 32px)); margin: 0 auto; padding: 48px 0 30px; }
+.hero { margin-bottom: 28px; }
+.eyebrow { color: var(--accent); font-size: .72rem; font-weight: 800; letter-spacing: .18em; margin: 0 0 9px; }
+h1 { font-size: clamp(2.4rem, 8vw, 4.4rem); line-height: 1; letter-spacing: -.06em; margin: 0; }
+h2 { font-size: 1.35rem; margin: 0; letter-spacing: -.025em; }
+.intro { color: var(--muted); line-height: 1.6; max-width: 620px; margin: 15px 0 0; }
+.panel { background: color-mix(in srgb, var(--panel) 94%, transparent); border: 1px solid var(--border); border-radius: 20px; padding: 24px; margin: 18px 0; box-shadow: 0 16px 50px #0002; }
+.section-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 20px; }
+.pill { color: var(--muted); background: var(--panel-2); border: 1px solid var(--border); border-radius: 999px; padding: 7px 11px; font-size: .75rem; white-space: nowrap; }
+.length-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
+label { display: grid; gap: 8px; color: var(--muted); font-size: .85rem; font-weight: 650; }
+input, textarea { width: 100%; color: var(--text); background: #100d18; border: 1px solid var(--border); border-radius: 11px; padding: 12px 13px; font: inherit; outline: none; }
+input:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px #bd79ff20; }
+input { margin-top: 2px; }
+.field-label { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 9px; }
+.field-label span { color: var(--accent); font-size: .75rem; }
+textarea { resize: vertical; line-height: 1.55; min-height: 150px; font-size: .9rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
+button { border: 0; border-radius: 11px; padding: 12px 16px; color: var(--text); font: inherit; font-weight: 750; cursor: pointer; transition: transform .15s, filter .15s; }
+button:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.12); }
+button:disabled { opacity: .4; cursor: not-allowed; }
+.primary { background: linear-gradient(135deg, var(--accent-2), #a65ce0); flex: 1; }
+.secondary { background: var(--panel-2); border: 1px solid var(--border); }
+.small { padding: 9px 12px; font-size: .8rem; }
+.status { color: var(--muted); font-size: .82rem; min-height: 1.2em; margin: 13px 0 0; }
+.status.error { color: var(--danger); }
+.status.success { color: var(--good); }
+.results { display: grid; gap: 9px; }
+.results.empty { color: var(--muted); padding: 10px 0; }
+.result-row { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 12px; padding: 13px 14px; border-radius: 12px; background: var(--panel-2); border: 1px solid #ffffff0a; }
+.dutch { color: var(--muted); overflow-wrap: anywhere; }
+.art-word { color: var(--text); font-size: 1.2rem; font-weight: 800; letter-spacing: .04em; overflow-wrap: anywhere; }
+.copy-one { background: #342744; padding: 8px 10px; font-size: .75rem; }
+.rules summary { cursor: pointer; font-weight: 750; }
+.rules-content { color: var(--muted); line-height: 1.6; padding-top: 12px; font-size: .9rem; }
+.rules-content p { margin: 8px 0; }
+.rules-content strong { color: var(--text); }
+footer { color: #766d85; text-align: center; font-size: .75rem; padding: 16px 0 4px; }
+@media (max-width: 560px) {
+  .shell { width: min(100% - 22px, 900px); padding-top: 30px; }
+  .panel { padding: 18px; border-radius: 16px; }
+  .result-row { grid-template-columns: 1fr auto; }
+  .result-row .dutch { grid-column: 1; grid-row: 2; font-size: .82rem; }
+  .result-row .art-word { grid-column: 1; grid-row: 1; }
+  .result-row .copy-one { grid-column: 2; grid-row: 1 / span 2; }
+  .section-heading { align-items: flex-start; }
+}

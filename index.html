@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171322">
+  <title>Ārt Woordenbouwer</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <p class="eyebrow">ĀRT · TAALTOOL</p>
+      <h1>Woordenbouwer</h1>
+      <p class="intro">Koppel Nederlandse zelfstandige naamwoorden aan nieuwe Ārt-woorden, volgens je letter- en eindregels.</p>
+    </header>
+
+    <section class="panel controls">
+      <div class="section-heading">
+        <div><p class="eyebrow">INSTELLINGEN</p><h2>Woordlengte</h2></div>
+        <span class="pill">Min. 2 letters</span>
+      </div>
+      <div class="length-grid">
+        <label>Minimum<input id="minLength" type="number" min="2" max="20" value="3"></label>
+        <label>Maximum<input id="maxLength" type="number" min="2" max="20" value="8"></label>
+      </div>
+      <label class="field-label" for="nounInput">Nederlandse woorden <span id="wordCount">500 woorden</span></label>
+      <textarea id="nounInput" spellcheck="false" rows="8"></textarea>
+      <div class="actions">
+        <button id="generateBtn" class="primary">Genereer Ārt-woorden</button>
+        <button id="resetBtn" class="secondary">Herstel lijst</button>
+      </div>
+      <p id="status" class="status" role="status">Klaar om te genereren.</p>
+    </section>
+
+    <section class="panel results-panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">RESULTATEN</p><h2>Jouw woorden</h2></div>
+        <button id="copyAllBtn" class="secondary small" disabled>Kopieer alles</button>
+      </div>
+      <div id="results" class="results empty">Je resultaten verschijnen hier.</div>
+    </section>
+
+    <details class="panel rules">
+      <summary>Gebruikte Ārt-regels</summary>
+      <div class="rules-content">
+        <p><strong>Klinkers (13):</strong> à è ì ò ù ā ē ī ō ū c y x</p>
+        <p><strong>Medeklinkers (17):</strong> b d f g j k l m n p q r s t v w z</p>
+        <p>Na een klinker mag elke medeklinker volgen. Klinker-klinkercombinaties zijn verboden.</p>
+        <p><strong>Beginletters:</strong> alle klinkers en b d f g j k l m n p q r s t w.</p>
+        <p><strong>Eindletters:</strong> alle klinkers en f g j k l m n q s w z.</p>
+        <p>De generator kiest eerst een vaste doel-lengte. Daarna bouwt hij het voorstuk tot doel-lengte min twee en voegt hij exact twee geldige eindletters toe. Bij lengte 2 wordt één startletter gevolgd door één geldige eindletter.</p>
+        <p>De letterovergangen worden gecontroleerd voordat een woord wordt aanvaard. Ārt-resultaten zijn uniek binnen één generatie.</p>
+      </div>
+    </details>
+    <footer>Ārt Woordenbouwer · lokaal in je browser · geen account of server nodig</footer>
+  </main>
+</body>
+</html>

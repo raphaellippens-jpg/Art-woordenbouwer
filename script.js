@@ -504,6 +504,7 @@ const DEFAULT_NOUNS = [
 const VOWELS = ["à", "è", "ì", "ò", "ù", "ā", "ē", "ī", "ō", "ū", "c", "y", "x"];
 const CONSONANTS = ["b", "d", "f", "g", "j", "k", "l", "m", "n", "p", "q", "r", "s", "t", "v", "w", "z"];
 const ALL_LETTERS = [...VOWELS, ...CONSONANTS];
+const RARE_LETTERS = new Set(["z", "y", "x", "q", "c"]);
 
 const STARTERS = new Set([...VOWELS, ..."b d f g j k l m n p q r s t w".split(" ")]);
 const ENDERS = new Set("f g j k l m n q s w z".split(" "));
@@ -560,43 +561,55 @@ function allowedFollowers(letter) {
   return FOLLOWERS[letter] || [];
 }
 
-function buildWord(targetLength, used) {
-  // Two-letter words: approved starter + one legal follower that may end a word.
+function hasDoubleLetter(word) {
+  for (let i = 1; i < word.length; i++) {
+    if (word[i] === word[i - 1]) return true;
+  }
+  return false;
+}
+
+function buildWord(targetLength, used, shouldContainRare) {
   if (targetLength === 2) {
-    const starts = [...STARTERS].filter(start =>
-      allowedFollowers(start).some(next => ENDERS.has(next))
-    );
-    for (let attempt = 0; attempt < 300; attempt++) {
-      const first = randomItem(starts);
-      const endings = allowedFollowers(first).filter(next => ENDERS.has(next));
+    for (let attempt = 0; attempt < 3000; attempt++) {
+      const first = randomItem([...STARTERS]);
+      const endings = allowedFollowers(first).filter(next =>
+        ENDERS.has(next) && next !== first &&
+        (shouldContainRare
+          ? (RARE_LETTERS.has(first) || RARE_LETTERS.has(next))
+          : (!RARE_LETTERS.has(first) && !RARE_LETTERS.has(next)))
+      );
+      if (!endings.length) continue;
       const word = first + randomItem(endings);
-      if (!used.has(word)) return word;
+      if (!hasDoubleLetter(word) && !used.has(word)) return word;
     }
     return null;
   }
 
-  // The prefix has targetLength - 2 letters, including its starting letter.
   const prefixLength = targetLength - 2;
-  for (let attempt = 0; attempt < 1200; attempt++) {
+  for (let attempt = 0; attempt < 5000; attempt++) {
     let prefix = randomItem([...STARTERS]);
     let valid = true;
-
     while (prefix.length < prefixLength) {
-      const choices = allowedFollowers(prefix[prefix.length - 1]);
+      const choices = allowedFollowers(prefix[prefix.length - 1])
+        .filter(letter => letter !== prefix[prefix.length - 1]);
       if (!choices.length) { valid = false; break; }
       prefix += randomItem(choices);
     }
-    if (!valid) continue;
+    if (!valid || hasDoubleLetter(prefix)) continue;
 
-    const firstOptions = allowedFollowers(prefix[prefix.length - 1]);
+    const firstOptions = allowedFollowers(prefix[prefix.length - 1])
+      .filter(letter => letter !== prefix[prefix.length - 1]);
     const pairs = [];
     for (const first of firstOptions) {
       for (const second of allowedFollowers(first)) {
-        if (ENDERS.has(second)) pairs.push(first + second);
+        if (!ENDERS.has(second) || second === first) continue;
+        const word = prefix + first + second;
+        if (hasDoubleLetter(word)) continue;
+        const hasRare = [...word].some(letter => RARE_LETTERS.has(letter));
+        if (hasRare === shouldContainRare) pairs.push(first + second);
       }
     }
     if (!pairs.length) continue;
-
     const word = prefix + randomItem(pairs);
     if (word.length === targetLength && !used.has(word)) return word;
   }
@@ -629,7 +642,8 @@ function generate() {
   for (const noun of nouns) {
     // The target length is selected once and remains fixed for this noun.
     const targetLength = min + Math.floor(Math.random() * (max - min + 1));
-    const artWord = buildWord(targetLength, used);
+    const shouldContainRare = Math.random() < (1 / 6);
+    const artWord = buildWord(targetLength, used, shouldContainRare);
     if (!artWord) { failed++; continue; }
     used.add(artWord);
     output.push({ noun, artWord, plural: artWord + "òn" });
